@@ -1,0 +1,15 @@
+=== T08: unpaid ===
+Timestamp: 2026-12-08T04:19:14Z
+Fixture: events/unpaid.json
+Request: POST http://127.0.0.1:8765/events
+Request Body: {
+  "event_id": "EV008",
+  "type": "payment.succeeded",
+  "transaction_id": "TX008",
+  "amount_minor": 20500,
+  "currency": "INR"
+}
+Expected HTTP: 422
+Actual HTTP: 422
+Response Body: {"error": "transaction status is 'pending', expected 'paid'"}
+Result: PASS

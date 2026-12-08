@@ -1,0 +1,15 @@
+=== T12: duplicate ===
+Timestamp: 2026-12-08T04:19:16Z
+Fixture: events/success.json
+Request: POST http://127.0.0.1:8765/events
+Request Body: {
+  "event_id": "EV001",
+  "type": "payment.succeeded",
+  "transaction_id": "TX001",
+  "amount_minor": 13500,
+  "currency": "INR"
+}
+Expected HTTP: 200
+Actual HTTP: 200
+Response Body: {"status": "duplicate", "event_id": "EV001"}
+Result: PASS

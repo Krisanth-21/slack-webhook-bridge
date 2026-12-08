@@ -1,0 +1,252 @@
+{
+  "info": {
+    "name": "Transaction webhook local QA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "bridge",
+      "value": "http://127.0.0.1:8765"
+    }
+  ],
+  "item": [
+    {
+      "name": "success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\": \"EV001\", \"type\": \"payment.succeeded\", \"transaction_id\": \"TX001\", \"amount_minor\": 13500, \"currency\": \"INR\"}"
+        },
+        "url": "{{bridge}}/events"
+      }
+    },
+    {
+      "name": "second",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\": \"EV002\", \"type\": \"payment.succeeded\", \"transaction_id\": \"TX002\", \"amount_minor\": 14500, \"currency\": \"INR\"}"
+        },
+        "url": "{{bridge}}/events"
+      }
+    },
+    {
+      "name": "pending",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\": \"EV004\", \"type\": \"payment.pending\", \"transaction_id\": \"TX004\", \"amount_minor\": 16500, \"currency\": \"INR\"}"
+        },
+        "url": "{{bridge}}/events"
+      }
+    },
+    {
+      "name": "unknown",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\": \"EV099\", \"type\": \"payment.succeeded\", \"transaction_id\": \"TX099\", \"amount_minor\": 111500, \"currency\": \"INR\"}"
+        },
+        "url": "{{bridge}}/events"
+      }
+    },
+    {
+      "name": "mismatch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\": \"EV003\", \"type\": \"payment.succeeded\", \"transaction_id\": \"TX003\", \"amount_minor\": 1, \"currency\": \"INR\"}"
+        },
+        "url": "{{bridge}}/events"
+      }
+    },
+    {
+      "name": "missing",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\": \"EV005\"}"
+        },
+        "url": "{{bridge}}/events"
+      }
+    },
+    {
+      "name": "wrong_type",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\": \"EV006\", \"type\": \"payment.succeeded\", \"transaction_id\": \"TX003\", \"amount_minor\": \"15500\", \"currency\": \"INR\"}"
+        },
+        "url": "{{bridge}}/events"
+      }
+    },
+    {
+      "name": "unpaid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\": \"EV008\", \"type\": \"payment.succeeded\", \"transaction_id\": \"TX008\", \"amount_minor\": 20500, \"currency\": \"INR\"}"
+        },
+        "url": "{{bridge}}/events"
+      }
+    },
+    {
+      "name": "retry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\": \"EV005R\", \"type\": \"payment.succeeded\", \"transaction_id\": \"TX005\", \"amount_minor\": 17500, \"currency\": \"INR\"}"
+        },
+        "url": "{{bridge}}/events"
+      }
+    },
+    {
+      "name": "escaped",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\": \"EV006Q\", \"type\": \"payment.succeeded\", \"transaction_id\": \"TX006\", \"amount_minor\": 18500, \"currency\": \"INR\"}"
+        },
+        "url": "{{bridge}}/events"
+      }
+    },
+    {
+      "name": "malformed",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\":"
+        },
+        "url": "{{bridge}}/events"
+      }
+    },
+    {
+      "name": "T12 - duplicate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\": \"EV001\", \"type\": \"payment.succeeded\", \"transaction_id\": \"TX001\", \"amount_minor\": 13500, \"currency\": \"INR\"}"
+        },
+        "url": "{{bridge}}/events"
+      }
+    },
+    {
+      "name": "T13 - restart_duplicate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\": \"EV001\", \"type\": \"payment.succeeded\", \"transaction_id\": \"TX001\", \"amount_minor\": 13500, \"currency\": \"INR\"}"
+        },
+        "url": "{{bridge}}/events"
+      }
+    },
+    {
+      "name": "T14 - retry_recovery",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_id\": \"EV005R\", \"type\": \"payment.succeeded\", \"transaction_id\": \"TX005\", \"amount_minor\": 17500, \"currency\": \"INR\"}"
+        },
+        "url": "{{bridge}}/events"
+      }
+    }
+  ]
+}

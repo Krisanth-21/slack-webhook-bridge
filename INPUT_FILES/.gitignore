@@ -1,0 +1,4 @@
+__pycache__/
+receiver_log.sqlite*
+delivered*.sqlite*
+.env

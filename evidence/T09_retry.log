@@ -1,0 +1,15 @@
+=== T09: retry ===
+Timestamp: 2026-12-08T04:19:14Z
+Fixture: events/retry.json
+Request: POST http://127.0.0.1:8765/events
+Request Body: {
+  "event_id": "EV005R",
+  "type": "payment.succeeded",
+  "transaction_id": "TX005",
+  "amount_minor": 17500,
+  "currency": "INR"
+}
+Expected HTTP: 502
+Actual HTTP: 502
+Response Body: {"status": "retryable", "error": "HTTP 503: Service Unavailable"}
+Result: PASS

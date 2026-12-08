@@ -1,0 +1,11 @@
+=== T06: missing ===
+Timestamp: 2026-12-08T04:19:14Z
+Fixture: events/missing.json
+Request: POST http://127.0.0.1:8765/events
+Request Body: {
+  "event_id": "EV005"
+}
+Expected HTTP: 400
+Actual HTTP: 400
+Response Body: {"error": "field 'type' must be a non-empty string"}
+Result: PASS

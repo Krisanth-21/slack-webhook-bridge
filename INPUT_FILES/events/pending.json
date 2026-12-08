@@ -1,0 +1,7 @@
+{
+  "event_id": "EV004",
+  "type": "payment.pending",
+  "transaction_id": "TX004",
+  "amount_minor": 16500,
+  "currency": "INR"
+}

@@ -1,0 +1,9 @@
+=== T11: malformed ===
+Timestamp: 2026-12-08T04:19:16Z
+Fixture: events/malformed.txt
+Request: POST http://127.0.0.1:8765/events
+Request Body: {"event_id":
+Expected HTTP: 400
+Actual HTTP: 400
+Response Body: {"error": "invalid JSON"}
+Result: PASS

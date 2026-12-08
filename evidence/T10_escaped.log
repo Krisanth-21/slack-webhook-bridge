@@ -1,0 +1,15 @@
+=== T10: escaped ===
+Timestamp: 2026-12-08T04:19:15Z
+Fixture: events/escaped.json
+Request: POST http://127.0.0.1:8765/events
+Request Body: {
+  "event_id": "EV006Q",
+  "type": "payment.succeeded",
+  "transaction_id": "TX006",
+  "amount_minor": 18500,
+  "currency": "INR"
+}
+Expected HTTP: 200
+Actual HTTP: 200
+Response Body: {"status": "delivered", "event_id": "EV006Q"}
+Result: PASS

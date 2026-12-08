@@ -1,0 +1,15 @@
+=== T04: unknown ===
+Timestamp: 2026-12-08T04:19:14Z
+Fixture: events/unknown.json
+Request: POST http://127.0.0.1:8765/events
+Request Body: {
+  "event_id": "EV099",
+  "type": "payment.succeeded",
+  "transaction_id": "TX099",
+  "amount_minor": 111500,
+  "currency": "INR"
+}
+Expected HTTP: 404
+Actual HTTP: 404
+Response Body: {"error": "unknown transaction 'TX099'"}
+Result: PASS

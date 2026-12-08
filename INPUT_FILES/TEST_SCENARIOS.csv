@@ -1,0 +1,15 @@
+Test_ID,Scenario,Fixture,Expected_HTTP,Expected_Behavior,Actual_HTTP,Actual_Result,Timestamp,Evidence
+T01,success,events/success.json,200,delivered,200,delivered (EV001),2026-12-08T04:19:45Z,evidence/T01_success.log
+T02,second,events/second.json,200,delivered,200,delivered (EV002),2026-12-08T04:19:45Z,evidence/T02_second.log
+T03,pending,events/pending.json,200,skipped,200,skipped (payment.pending),2026-12-08T04:19:45Z,evidence/T03_pending.log
+T04,unknown,events/unknown.json,404,unknown transaction,404,unknown transaction (TX099),2026-12-08T04:19:45Z,evidence/T04_unknown.log
+T05,mismatch,events/mismatch.json,422,mismatch,422,transaction amount or currency mismatch,2026-12-08T04:19:45Z,evidence/T05_mismatch.log
+T06,missing,events/missing.json,400,invalid,400,invalid (missing type),2026-12-08T04:19:45Z,evidence/T06_missing.log
+T07,wrong_type,events/wrong_type.json,400,invalid,400,invalid (amount_minor not int),2026-12-08T04:19:45Z,evidence/T07_wrong_type.log
+T08,unpaid,events/unpaid.json,422,not paid,422,transaction status is pending,2026-12-08T04:19:45Z,evidence/T08_unpaid.log
+T09,retry,events/retry.json,502,retryable,502,retryable failure (HTTP 503),2026-12-08T04:19:46Z,evidence/T09_retry.log
+T10,escaped,events/escaped.json,200,delivered,200,delivered (EV006Q),2026-12-08T04:19:47Z,evidence/T10_escaped.log
+T11,malformed,events/malformed.txt,400,invalid JSON,400,invalid JSON,2026-12-08T04:19:47Z,evidence/T11_malformed.log
+T12,duplicate,events/success.json,200,duplicate; no additional delivery,200,duplicate prevented (EV001),2026-12-08T04:19:47Z,evidence/T12_duplicate.log
+T13,restart duplicate,events/success.json,200,duplicate after bridge restart,200,duplicate prevented after restart (EV001),2026-12-08T04:19:48Z,evidence/T13_restart_duplicate.log
+T14,retry recovery,events/retry.json,200,delivered after receiver restored,200,delivered after recovery (EV005R),2026-12-08T04:19:48Z,evidence/T14_retry_recovery.log

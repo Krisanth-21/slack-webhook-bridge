@@ -1,0 +1,15 @@
+=== T03: pending ===
+Timestamp: 2026-12-08T04:19:14Z
+Fixture: events/pending.json
+Request: POST http://127.0.0.1:8765/events
+Request Body: {
+  "event_id": "EV004",
+  "type": "payment.pending",
+  "transaction_id": "TX004",
+  "amount_minor": 16500,
+  "currency": "INR"
+}
+Expected HTTP: 200
+Actual HTTP: 200
+Response Body: {"status": "skipped", "reason": "event type 'payment.pending' is not eligible"}
+Result: PASS

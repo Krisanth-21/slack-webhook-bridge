@@ -1,0 +1,15 @@
+=== T07: wrong_type ===
+Timestamp: 2026-12-08T04:19:14Z
+Fixture: events/wrong_type.json
+Request: POST http://127.0.0.1:8765/events
+Request Body: {
+  "event_id": "EV006",
+  "type": "payment.succeeded",
+  "transaction_id": "TX003",
+  "amount_minor": "15500",
+  "currency": "INR"
+}
+Expected HTTP: 400
+Actual HTTP: 400
+Response Body: {"error": "field 'amount_minor' must be a positive integer"}
+Result: PASS

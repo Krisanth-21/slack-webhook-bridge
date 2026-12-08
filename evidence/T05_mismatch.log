@@ -1,0 +1,15 @@
+=== T05: mismatch ===
+Timestamp: 2026-12-08T04:19:14Z
+Fixture: events/mismatch.json
+Request: POST http://127.0.0.1:8765/events
+Request Body: {
+  "event_id": "EV003",
+  "type": "payment.succeeded",
+  "transaction_id": "TX003",
+  "amount_minor": 1,
+  "currency": "INR"
+}
+Expected HTTP: 422
+Actual HTTP: 422
+Response Body: {"error": "transaction amount or currency mismatch"}
+Result: PASS
